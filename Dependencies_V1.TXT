@@ -1,0 +1,51 @@
+DEPENDENCY RECORD (DRAFT - prep lane, not Solomon-facing final)
+App: 3D_Model_Editor
+Repo: 3D_Model_Editor
+Sources read:
+  - Census: /home/hatch/workspace/Github_Analysis_V1/Census/3D_Model_Editor.JSON (183 files listed)
+  - Remote code via GitHub API (read-only): 126 program files read, 4 manifest file(s) read
+
+LIBRARIES:
+  - @gltf-transform - version not pinned in code or records (evidence: Parts/glTF_Transform_Core/packages/core/src/io/web-io.ts)
+  - PIL - version not pinned in code or records (evidence: Pipeline/Test_Detect_Five_Views_V1.PY)
+  - delaunator - pinned: ^5.1.0 (evidence: Parts/Stretchy_Mesh/src/mesh/delaunay.js)
+  - gl-matrix - pinned: ^3.4.4 (evidence: Parts/glTF_Transform_Core/packages/core/src/utils/get-bounds.ts)
+  - https: - version not pinned in code or records (evidence: Parts/glTF_Transform_Core/packages/core/src/io/deno-io.ts)
+  - huggingface_hub - version not pinned in code or records (evidence: Pipeline/TripoSR_Make3D_Adapter_V1.PY)
+  - net - version not pinned in code or records (evidence: Pipeline/Render_Shoot_V1.JS)
+  - node:assert - version not pinned in code or records (evidence: Parts/glTF_Transform_Core/Proof_V1/Harness_V1.js)
+  - node:fs - version not pinned in code or records (evidence: Parts/glTF_Transform_Core/packages/core/src/json-document.ts)
+  - numpy - version not pinned in code or records (evidence: Pipeline/Engine/Seed_Disc_Radii_V1.PY)
+  - property-graph - pinned: ^4.1.0 (evidence: Parts/glTF_Transform_Core/packages/core/src/index.ts)
+  - rembg - version not pinned in code or records (evidence: Pipeline/TripoSR_Make3D_Adapter_V1.PY)
+  - scipy - version not pinned in code or records (evidence: Separate_Humanoid_Side_V1.PY)
+  - three - version not pinned in code or records (evidence: Pipeline/Render_Page_V1.HTML)
+  - torch - version not pinned in code or records (evidence: Pipeline/TripoSR_Make3D_Adapter_V1.PY)
+  - tsdown - version not pinned in code or records (evidence: Parts/glTF_Transform_Core/tsdown.config.ts)
+  - tsr - version not pinned in code or records (evidence: Pipeline/TripoSR_Make3D_Adapter_V1.PY)
+  - stdlib used (Python standard library / runtime builtins, no external install): argparse, ast, base64, builtins, child_process, fs, hashlib, http, importlib, io, itertools, json, math, os, path, re, shutil, statistics, struct, subprocess, sys, tempfile, threading, time, tokenize, traceback, urllib, uuid
+
+COMPANION APPLICATIONS:
+  - Paper_Doll_Walk (named in code, evidence: Pipeline/Paper_Doll_Pipeline_V1.JS:9)
+  - Persona_Window (named in code, evidence: Pipeline/Engine/Redraw_Circles_V1.PY:105)
+  - Persona_Windows (named in code, evidence: Pipeline/Engine/Redraw_Circles_V1.PY:105)
+  - Sweep (named in code, evidence: Pipeline/Engine/Run_Redraw_Battery_V2.PY:9)
+  - Webchat (named in code, evidence: Pipeline/Engine/Build_Redrawn_GLB_V2.PY:280)
+  - matrix (named in code, evidence: Parts/glTF_Transform_Core/tsdown.config.ts:14)
+
+MODELS:
+  - Model_V1.CKPT - UNNAMED_SOURCE - model named in program file Pipeline/TripoSR_Make3D_Adapter_V1.PY line 55: "Weights_Source = os.path.join(TripoSR_Home, "Model_V1.CKPT")"; no fetch source stands anywhere in the repo files read
+  - model.ckpt - IN_CODE - model named in program file Pipeline/TripoSR_Make3D_Adapter_V1.PY line 116: "weight_name="model.ckpt")"
+      source in program file Pipeline/TripoSR_Make3D_Adapter_V1.PY line 116: "weight_name="model.ckpt")"
+
+PROGRAMS CALLED:
+  - none proven - no external program invocation found in the program files read
+  Interpreter road note: interpreter resolved at runtime in code (excluded from the list above where it is only the runtime road):
+    - Pipeline/Test_Disc_Radii_V1.PY:105: [sys.executable, os.path.join(HUMANOID, "Redraw_Circles_V1.PY")],
+    - Pipeline/Run_Pipeline_Proof_V1.PY:97: [sys.executable, os.path.join(Home, "Bridge_Server_V1.PY")],
+    - Pipeline/Test_Reveal_Bitmaps_V1.PY:122: [sys.executable, os.path.join(HUMANOID, "Redraw_Circles_V1.PY")],
+    - Pipeline/Run_Pipeline_Proof_FixA_V1.PY:120: [sys.executable, os.path.join(Home, "Bridge_Server_V1.PY")],
+
+UNPROVEN:
+  - not every program file listed in the census was read (size/count caps applied in this remote pass); entries above rest only on the files read
+  - library versions not shown as pinned above were not pinned anywhere in the code or manifests read - not guessed
