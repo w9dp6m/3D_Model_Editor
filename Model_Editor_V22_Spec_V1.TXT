@@ -22,7 +22,7 @@ editor carried whole - every Version 21 feature
 stands in it - plus the fifteen steps of the
 Version 22 Finish Plan, grafted cumulatively bit by
 bit, each proven before the next started, and the
-both-forms work Solomon ruled on 2026-11-22 (Bits
+both-forms work operator ruled on 2026-11-22 (Bits
 17, 18 and 20, below). The step #15 census over the
 final built file counts the accumulated 391-marker
 census at 390 present plus one marker proven
@@ -204,8 +204,8 @@ THE VERSION 22 STEPS
     three run modes live in the tab: full auto,
     where the models go through every step
     themselves; step by step, where the AI stops
-    after each step for Solomon's word; and fully
-    manual, where Solomon does it himself. Every
+    after each step for operator's word; and fully
+    manual, where operator does it himself. Every
     step's output can be edited by hand in the
     tab before the next step consumes it - a
     manual gate at every step, and a hand edit in
@@ -330,7 +330,7 @@ THE VERSION 22 STEPS
     does not hold. No judge verdict exists for
     chunked work.
 
-15. BOTH MODEL FORMS (Solomon's ruling of
+15. BOTH MODEL FORMS (operator's ruling of
     2026-11-22, Bits 17, 18 and 20, after the plan's
     fifteen steps). The editor handles both glTF
     and GLB and defaults to glTF. The alongside
@@ -468,7 +468,7 @@ themselves searched for in every ship file.
 RESULT: PASS - no flagged asset is or is
 contained in the ship set; the numbers stand in
 step #15's lane record. The built file is handed
-to Solomon in chat at step #15's close, to run,
+to operator in chat at step #15's close, to run,
 test, and edit, the way Version 21 was.
 THE SHIP ITSELF WAITS FOR SOLOMON'S WORD (his rule
 of 2026-11-17): the GitHub push of the Version 22
@@ -478,4 +478,4 @@ at this gate happen only at the ship, on his word.
 All fifteen steps of Finish Plan V3 stand
 COMPLETE, step #14 on its live close of
 2026-11-23, so this handover is the version
-close the plan names, on Solomon's ship word.
+close the plan names, on operator's ship word.
