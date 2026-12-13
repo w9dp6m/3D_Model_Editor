@@ -1,6 +1,6 @@
 Model Editor V17 - what changed (2026-11-15, the GLB rig release)
 
-THE GLB IS EDITABLE NOW. Solomon's order: a loaded GLB
+THE GLB IS EDITABLE NOW. operator's order: a loaded GLB
 must be editable with this tool - move the rig, add or
 remove points, connect points by pressing one and
 dragging, everything in the viewfinder - and the add
@@ -88,8 +88,8 @@ placement flaw, unchanged here; the write-back is exact
 either way, so a dragged point returns to the same
 place it was dragged to. And the 2D stage still opens
 with the picture offset toward the top-left by the
-long-standing view math - unchanged in V17; Solomon
+long-standing view math - unchanged in V17; operator
 pans it into place as he always has.
 
-Local build only - not pushed, awaiting Solomon's word
+Local build only - not pushed, awaiting operator's word
 like V16 before it.
