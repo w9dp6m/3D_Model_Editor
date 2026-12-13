@@ -80,5 +80,5 @@ fault either time - the same measurements, taken by a
 standalone probe, already showed the Front foot at
 x -2.101, on its own page).
 
-Local build only - not pushed, awaiting Solomon's word
+Local build only - not pushed, awaiting operator's word
 like V16 and V17 before it.
