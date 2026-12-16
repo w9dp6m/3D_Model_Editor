@@ -6,7 +6,7 @@ import sys
 
 # Test_Reveal_Bitmaps_V1.PY
 # The driven proof for the reveal-bitmap fill source
-# (Solomon, 2026-11-16: the bitmap is "the whole key
+# (operator, 2026-11-16: the bitmap is "the whole key
 # behind building the 3D model first"). Precedence
 # under test, per joint: a reveal bitmap - the 3D
 # lane's composite of the model's own rendered pixels
