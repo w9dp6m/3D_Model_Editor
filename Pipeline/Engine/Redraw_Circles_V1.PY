@@ -1,5 +1,5 @@
 # Redraw_Circles_V1.PY
-# Half A, the circle construction (Solomon's method
+# Half A, the circle construction (operator's method
 # change, 2026-11-16): "There just needs to be a
 # circle around every point where is going to be a
 # joint, and the joint needs to be placed properly,
@@ -79,7 +79,7 @@
 # computed Disc_Radius below. The effective radius is
 # recorded on every joint of the rig this script
 # writes, so what was drawn is what the rig says.
-# The reveal bitmaps (Solomon, 2026-11-16 - "that is
+# The reveal bitmaps (operator, 2026-11-16 - "that is
 # the whole key behind building the 3D model
 # first"): where the 3D lane has swept a joint in
 # 5-degree steps on the posed 3D model and composited
