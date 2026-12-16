@@ -4,7 +4,7 @@ import sys
 
 # Test_Detect_Five_Views_V1.PY
 # The driven proof for the loosened picture count
-# (Solomon, 2026-11-16: "four images (or more) of
+# (operator, 2026-11-16: "four images (or more) of
 # the same object"). Detection used to hard-stop
 # above four pictures; now a set of five must still
 # name front, back, side_left and side_right, and
