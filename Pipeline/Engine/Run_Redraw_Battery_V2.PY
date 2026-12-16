@@ -24,7 +24,7 @@
 # completed set against Baseline_Battery_V1.JSON.
 # Everything else is V1 unchanged.
 # Half A, Piece 2 of the paper man doll redraw
-# (Solomon's Orders, 2026-11-15): the INDEPENDENT
+# (operator's Orders, 2026-11-15): the INDEPENDENT
 # battery that proves a redrawn part set against the
 # fix list's standard - zero new trapped background at
 # every 1-degree step, zero pockets and zero disc
