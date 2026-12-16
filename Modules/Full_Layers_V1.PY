@@ -1,6 +1,6 @@
 # Full_Layers_V1.PY
 # Standalone full-layer completion for the Model Editor.
-# Solomon's rule (2026-11-16): "the layers are full" -
+# operator's rule (2026-11-16): "the layers are full" -
 # every layer is a complete part, drawn whole underneath
 # the parts above it, so when a part moves, the layer
 # beneath shows finished drawing and the background
@@ -24,7 +24,7 @@
 # resampling apron, the estate's proven margin), so no
 # part balloons: the estate's unclipped circle fill
 # grew Duke's torso to 3,623,186 px on a 2048 canvas
-# (measured 2026-11-16), and Solomon's own PSD layers
+# (measured 2026-11-16), and operator's own PSD layers
 # extend only 8 to 35 percent of a part's length past
 # each joint.
 # The sweep test, built in: every joint turns through
@@ -656,7 +656,7 @@ def Sweep_View(Job, Canvases, Step):
 
 
 # Measure one joint's overlap extents on a part set,
-# the way Solomon's PSD reference was measured: along
+# the way operator's PSD reference was measured: along
 # the limb axis through the pin, inside a corridor of
 # the joint's radius, how far the parent part reaches
 # past the joint toward the child, and how far the
@@ -711,7 +711,7 @@ def Measure_Overlap(Job, Masks, Joint):
 
 
 # Compare a completed view's overlap extents against
-# Solomon's PSD reference measurements, joint by
+# operator's PSD reference measurements, joint by
 # joint, scaled to this canvas. His figure is a
 # stride pose and ours stands at rest, so the numbers
 # are read as scale, not as a pass mark.
@@ -852,7 +852,7 @@ def Report_Text(Reports):
         Lines.append("  Pass: %s" % ("YES" if Report["pass"] else "NO"))
         if Report.get("psd_comparison"):
             Lines.append(
-                "  Overlap extents against Solomon's PSD "
+                "  Overlap extents against operator's PSD "
                 "reference (px on this canvas):")
             for Row in Report["psd_comparison"]:
                 Lines.append(
