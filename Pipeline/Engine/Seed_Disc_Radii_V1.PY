@@ -6,7 +6,7 @@
 # stored base radius, not a measurement, so it cannot
 # do this job; the perpendicular cross-section measure
 # below was written for this seeding.
-# Model Editor V21, the seeding (Solomon, 2026-11-16):
+# Model Editor V21, the seeding (operator, 2026-11-16):
 # "All of the circles should not be the same size
 # either. The circles for the wrists and the ankles I
 # would assume would be some of the smallest, until we
