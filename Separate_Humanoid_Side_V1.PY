@@ -1,7 +1,7 @@
 # Separate_Humanoid_Side_V1.PY
 # Cuts the human man SIDE picture into a complete paper-doll layer set.
 # The same method as Separate_Humanoid_V1.PY, on the profile picture
-# Solomon ordered with the arms fully out, so the parts overlap the
+# operator ordered with the arms fully out, so the parts overlap the
 # least and each part needs the least extra drawing. Full canvas,
 # assembled position, round joint ends filled from each part's own
 # interior, eyes on their own layer, the shorts whole on the torso.
@@ -97,7 +97,7 @@ def Segment_Distance(Points, A, B):
 # the part's own NEAREST interior colour for every new pixel, so
 # the drawn end keeps the exact local tone - a blend averages in
 # distant pale highlights and reads as a patch that is not the
-# part's own art (Solomon's correctness ruling, 2026-11-14).
+# part's own art (operator's correctness ruling, 2026-11-14).
 # Outline strokes and pale edge pixels are never a source.
 # The new rim is feathered soft.
 def Complete_Disc(RGBA, Part_Mask, Centre, Radius, Silhouette):
@@ -173,7 +173,7 @@ def Main():
     Figure = Alpha > 0.02
     # Drop the faint grey smudges the source picture carries in
     # its background: a real body piece holds saturated paint, a
-    # smudge is small and grey. (Solomon's correctness ruling.)
+    # smudge is small and grey. (operator's correctness ruling.)
     Spread_All = RGB.max(axis=2) - RGB.min(axis=2)
     Lab_F, Count_F = ndimage.label(Figure)
     Keep_F = []
