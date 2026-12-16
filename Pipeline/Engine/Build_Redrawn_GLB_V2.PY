@@ -26,7 +26,7 @@
 # inside the GLB is V1's, unchanged on purpose, so
 # the bytes can prove it.
 # Half A, Piece 2 of the paper man doll redraw
-# (Solomon's Orders, 2026-11-15): build the flat
+# (operator's Orders, 2026-11-15): build the flat
 # paper GLB and the assembled 3D GLB from any parts
 # folder and rig JSON, in exactly the stitch
 # builders' format, then prove the flat GLB by the
