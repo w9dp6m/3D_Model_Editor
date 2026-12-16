@@ -3,7 +3,7 @@ import json, os, struct
 # Build_Human_GLB_V1.PY
 # The human man as ONE paper GLB: his front, back, and side
 # standing side by side, every view cut from its own base image
-# (Solomon's ruling, 2026-11-14). Each part is two paper layers
+# (operator's ruling, 2026-11-14). Each part is two paper layers
 # back to back - the part on the front, its other-view namesake
 # on the back - and every part node carries its rig in extras:
 # the pin it turns on and the part it hangs from, so the Model
@@ -18,7 +18,7 @@ GROUP_X = {"Front": -2.3, "Back": 0.0, "Side": 2.3}
 #  back rig file, back-order name -> this view's part name)
 # The back pages stack by the BACK source's own layer order,
 # so each group also reads right from behind - a stack that
-# only follows the front order inverts from behind (Solomon's
+# only follows the front order inverts from behind (operator's
 # catch, 2026-11-14: the neck sat in front of the face).
 VIEWS = [
     ("Front", "Parts_V1", "Rig_Points_Humanoid_V1.JSON",
