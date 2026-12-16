@@ -3,7 +3,7 @@ import sys
 
 # Test_Detect_Views_V1.PY
 # The driven proof for the four-view detection
-# (Solomon, 2026-11-16: the editor's input set is
+# (operator, 2026-11-16: the editor's input set is
 # FOUR pictures - front, back, left side, right
 # side - on the SandBase multi-view benchmark's
 # economics: each added true view buys down error
