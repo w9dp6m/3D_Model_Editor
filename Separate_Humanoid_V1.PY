@@ -4,7 +4,7 @@
 # every part drawn complete with its round joint ends, soft edges, one part
 # per layer, eyes on their own layer over a head drawn whole underneath.
 # The neck is its own layer behind the head, cut long, so a turning head
-# reveals neck, never background. Solomon's fence (2026-11-14): draw the
+# reveals neck, never background. operator's fence (2026-11-14): draw the
 # features the photo does not show so the layers stack complete — but never
 # draw under his clothing; the shorts belong to the torso layer whole.
 # Original work — Duke.
@@ -124,7 +124,7 @@ def Segment_Distance(Points, A, B):
 # the part's own NEAREST interior colour for every new pixel, so
 # the drawn end keeps the exact local tone - a blend averages in
 # distant pale highlights and reads as a patch that is not the
-# part's own art (Solomon's correctness ruling, 2026-11-14).
+# part's own art (operator's correctness ruling, 2026-11-14).
 # Outline strokes and pale edge pixels are never a source.
 # The new rim is feathered soft.
 def Complete_Disc(RGBA, Part_Mask, Centre, Radius, Silhouette):
@@ -200,7 +200,7 @@ def Main():
     Figure = Alpha > 0.02
     # Drop the faint grey smudges the source picture carries in
     # its background: a real body piece holds saturated paint, a
-    # smudge is small and grey. (Solomon's correctness ruling.)
+    # smudge is small and grey. (operator's correctness ruling.)
     Spread_All = RGB.max(axis=2) - RGB.min(axis=2)
     Lab_F, Count_F = ndimage.label(Figure)
     Keep_F = []
