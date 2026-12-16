@@ -1,4 +1,4 @@
-# Source: Duke, original work for Solomon (2026-11-16).
+# Source: Duke, original work for operator (2026-11-16).
 # What this script does: reruns the standalone proof for the staged GQ-01
 # part from a clean state - installs the named dependencies at the staged
 # root, builds the core package with the project's own tsdown build (the
