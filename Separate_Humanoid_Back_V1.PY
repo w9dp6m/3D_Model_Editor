@@ -1,7 +1,7 @@
 # Separate_Humanoid_Back_V1.PY
 # Cuts the human man BACK picture into its own paper-doll layer
 # set, from the back base image itself with its own measured
-# pins - never warped from the front (Solomon's ruling,
+# pins - never warped from the front (operator's ruling,
 # 2026-11-14: three base images, every view cut from its own,
 # so movement shows only art that belongs). The back of the
 # head has no eyes, so this set has fifteen layers, no eyes.
@@ -117,7 +117,7 @@ def Segment_Distance(Points, A, B):
 # the part's own NEAREST interior colour for every new pixel, so
 # the drawn end keeps the exact local tone - a blend averages in
 # distant pale highlights and reads as a patch that is not the
-# part's own art (Solomon's correctness ruling, 2026-11-14).
+# part's own art (operator's correctness ruling, 2026-11-14).
 # Outline strokes and pale edge pixels are never a source.
 # The new rim is feathered soft.
 def Complete_Disc(RGBA, Part_Mask, Centre, Radius, Silhouette):
@@ -193,7 +193,7 @@ def Main():
     Figure = Alpha > 0.02
     # Drop the faint grey smudges the source picture carries in
     # its background: a real body piece holds saturated paint, a
-    # smudge is small and grey. (Solomon's correctness ruling.)
+    # smudge is small and grey. (operator's correctness ruling.)
     Spread_All = RGB.max(axis=2) - RGB.min(axis=2)
     Lab_F, Count_F = ndimage.label(Figure)
     Keep_F = []
