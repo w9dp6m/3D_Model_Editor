@@ -1,4 +1,4 @@
-// Source: Duke, original work for Solomon (2026-11-16).
+// Source: Duke, original work for operator (2026-11-16).
 // What this harness does: proves the staged GQ-01 part (glTF-Transform core,
 // WebIO + Document) stands on its own. It builds a skinned model in a
 // Document, writes it to a binary GLB with WebIO, reads the GLB back with
