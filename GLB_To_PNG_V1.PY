@@ -4,7 +4,7 @@ import json, os, struct, sys
 # Takes a paper GLB file and saves every paper layer inside it
 # as its own transparent PNG, named for the layer, in a folder
 # beside the GLB - so the layers can be opened and edited one
-# by one in any other app (Solomon's order, 2026-11-14).
+# by one in any other app (operator's order, 2026-11-14).
 # Usage: python3 GLB_To_PNG_V1.PY <file.GLB>
 # Original work - Duke.
 
