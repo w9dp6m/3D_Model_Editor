@@ -32,7 +32,7 @@
 # only. One analysis record per run; every finding carries
 # its exact file and line, or BEHAVIOR-ONLY where no single line
 # carries it, and its minimal reproduction.
-# Source: Duke, original work (Solomon's order, 2026-12-11).
+# Source: Duke, original work (operator's order, 2026-12-11).
 
 import ast
 import builtins
@@ -802,7 +802,7 @@ def Format_Walk_Lines(Lines, Marker, Continue):
 
 
 def Format_Leg(Program, Spec):
-    # The FORMAT leg (Solomon, 2026-12-11 19:33 EST): newly
+    # The FORMAT leg (operator, 2026-12-11 19:33 EST): newly
     # authored code alternates - a line of code, then a comment
     # line detailing the code line before it, then code, then its
     # detail, through the whole file - and every detail carries
