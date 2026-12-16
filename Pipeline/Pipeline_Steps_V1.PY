@@ -18,10 +18,10 @@
 # V21: redraw also carries the page's per-point fill
 # radii (Params["disc_radii"], view -> joint -> radius)
 # to the engine as its REDRAW_DISC_RADII_JSON override
-# file, so a completion fills to the circles Solomon
+# file, so a completion fills to the circles operator
 # tuned in the editor; a joint with no tuned radius
 # keeps the engine's own computed radius.
-# Fill-source precedence (Solomon, 2026-11-16): a
+# Fill-source precedence (operator, 2026-11-16): a
 # joint's REVEAL BITMAP - the 3D lane's composite of
 # the model's own rendered pixels from 5-degree pose
 # sweeps - is the fill where one exists, and the disc
@@ -117,7 +117,7 @@ def Materialize_Images(Params, Settings, Log):
 # score below was written for this step; front/back
 # classification extends this step's own V20 method
 # (stride aspect + head features) to the second side.
-# The four-view standard (Solomon, 2026-11-16, on the
+# The four-view standard (operator, 2026-11-16, on the
 # SandBase multi-view benchmark's measured view-count
 # economics): each added true view buys down error on
 # the faces it reveals, and the second side is the one
@@ -158,7 +158,7 @@ def Step_Detect_Views(Params, Settings, Log):
                        for F in os.listdir(Folder)
                        if F.lower().endswith(".png"))
     Log("detect_views: %d pictures, unordered set" % len(Files))
-    # The count gate, loosened (Solomon, 2026-11-16:
+    # The count gate, loosened (operator, 2026-11-16:
     # "four images (or more) of the same object"). The
     # old gate hard-stopped above four. Now any set of
     # three or more runs: the four named views are
