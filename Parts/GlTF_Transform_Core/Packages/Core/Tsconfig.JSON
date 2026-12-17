@@ -1,0 +1,8 @@
+{
+	"extends": "../../Tsconfig.JSON",
+	"include": ["src/**/*", "../Global.d.TS"],
+	"compilerOptions": {
+		"outDir": "dist",
+		"strict": true
+	}
+}
