@@ -10,17 +10,17 @@ WHAT IS HERE
 The complete src/mesh module set from the project
 MangoLion/stretchystudio, commit
 24a83a27ba43e43e9d2e3de5e33994594e6199c2:
-- src/mesh/contour.js - alpha mask dilation, contour tracing,
+- src/mesh/Contour.JS - alpha mask dilation, contour tracing,
   resampling and smoothing.
-- src/mesh/sample.js - interior point sampling.
-- src/mesh/delaunay.js - triangulation over the delaunator
+- src/mesh/Sample.JS - interior point sampling.
+- src/mesh/Delaunay.JS - triangulation over the delaunator
   library.
-- src/mesh/generate.js - the orchestrator: image data in,
+- src/mesh/Generate.JS - the orchestrator: image data in,
   {vertices, uvs, triangles, edgeIndices} out, plus
   retriangulate for re-meshing after vertex edits.
-- src/mesh/worker.js - the Web Worker wrapper.
+- src/mesh/Worker.JS - the Web Worker wrapper.
 - LICENSE - the project's own MIT licence file.
-- package.json at this folder's root - the part manifest
+- Package.JSON at this folder's root - the part manifest
   (Duke, original): names the one dependency at the version
   the source project pins.
 - Proof_V1 - the harness, its run script, and the proof log.
@@ -50,8 +50,8 @@ No names or variables were changed.
 
 DEPENDENCIES (the full set the part needs to stand)
 - delaunator ^5.1.0 (the version the source project pins;
-  ISC licence, Copyright Mapbox) - named in package.json and
-  installed by Proof_V1/Run_Proof_V1.sh; it is a named
+  ISC licence, Copyright Mapbox) - named in Package.JSON and
+  installed by Proof_V1/Run_Proof_V1.SH; it is a named
   dependency, not copied code.
 - Runtime: a JavaScript runtime with ES modules (browser or
   Node as in the proof).
