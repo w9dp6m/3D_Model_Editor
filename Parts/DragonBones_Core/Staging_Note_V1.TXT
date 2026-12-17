@@ -12,9 +12,9 @@ DragonBones/DragonBonesJS, commit
 - DragonBones/src/dragonBones - all 37 TypeScript files,
   18,331 lines as pulled: the exact file set the project's own
   tsconfig names, in the project's own layout.
-- DragonBones/tsconfig.json - the project's own build file.
+- DragonBones/Tsconfig.JSON - the project's own build file.
 - LICENSE - the project's own MIT licence file.
-- package.json at this folder's root - the proof manifest
+- Package.JSON at this folder's root - the proof manifest
   (Duke, original): the compiler the standalone build uses.
 - Proof_V1 - the harness, its build file, its run script,
   and the proof log.
@@ -55,7 +55,7 @@ DEPENDENCIES (the full set the part needs to stand)
 - None at runtime: the core is dependency-free TypeScript
   (its project's own package file lists build tooling only).
 - Build and proof only: typescript 5.9.3, run through
-  Proof_V1/Run_Proof_V1.sh, and a JavaScript runtime (Node)
+  Proof_V1/Run_Proof_V1.SH, and a JavaScript runtime (Node)
   to execute the built bundle.
 
 PROOF
