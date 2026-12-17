@@ -1,0 +1,73 @@
+{
+	"compilerOptions": {
+		"watch": false,
+		"sourceMap": false,
+		"declaration": true,
+        "stripInternal": true,
+		"alwaysStrict": true,
+		"noImplicitAny": true,
+		"noImplicitThis": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"strictNullChecks": true,
+		"experimentalDecorators": true,
+		"allowSyntheticDefaultImports": true,
+		"target": "es5",
+		"outFile": "out/dragonBones.js",
+		"lib": [
+			"es5",
+			"dom",
+			"es2015.promise"
+		]
+	},
+	"exclude": [
+		"node_modules",
+		"out"
+	],
+	"files": [
+		"./src/dragonBones/core/DragonBones.TS",
+		"./src/dragonBones/core/BaseObject.TS",
+
+		"./src/dragonBones/geom/Matrix.TS",
+		"./src/dragonBones/geom/Transform.TS",
+		"./src/dragonBones/geom/ColorTransform.TS",
+		"./src/dragonBones/geom/Point.TS",
+		"./src/dragonBones/geom/Rectangle.TS",
+
+		"./src/dragonBones/model/UserData.TS",
+		"./src/dragonBones/model/DragonBonesData.TS",
+		"./src/dragonBones/model/ArmatureData.TS",
+		"./src/dragonBones/model/ConstraintData.TS",
+		"./src/dragonBones/model/CanvasData.TS",
+		"./src/dragonBones/model/SkinData.TS",
+		"./src/dragonBones/model/DisplayData.TS",
+		"./src/dragonBones/model/BoundingBoxData.TS",
+		"./src/dragonBones/model/AnimationData.TS",
+		"./src/dragonBones/model/AnimationConfig.TS",
+		"./src/dragonBones/model/TextureAtlasData.TS",
+		
+		"./src/dragonBones/armature/IArmatureProxy.TS",
+		"./src/dragonBones/armature/Armature.TS",
+		"./src/dragonBones/armature/TransformObject.TS",
+		"./src/dragonBones/armature/Bone.TS",
+		"./src/dragonBones/armature/Surface.TS",
+		"./src/dragonBones/armature/Slot.TS",
+		"./src/dragonBones/armature/Constraint.TS",
+
+		"./src/dragonBones/animation/IAnimatable.TS",
+		"./src/dragonBones/animation/WorldClock.TS",
+		"./src/dragonBones/animation/Animation.TS",
+		"./src/dragonBones/animation/AnimationState.TS",
+		"./src/dragonBones/animation/BaseTimelineState.TS",
+		"./src/dragonBones/animation/TimelineState.TS",
+
+		"./src/dragonBones/event/EventObject.TS",
+		"./src/dragonBones/event/IEventDispatcher.TS",
+
+		"./src/dragonBones/parser/DataParser.TS",
+		"./src/dragonBones/parser/ObjectDataParser.TS",
+		"./src/dragonBones/parser/BinaryDataParser.TS",
+		
+		"./src/dragonBones/factory/BaseFactory.TS"
+	]
+}
