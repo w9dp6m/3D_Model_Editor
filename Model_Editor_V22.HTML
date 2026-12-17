@@ -240,7 +240,8 @@
     <input type="file" id="layerPick" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" style="display:none">
     <button id="undoBtn">⟲ Undo</button>
     <button id="redoBtn">⟳ Redo</button>
-    <input type="file" id="filePick" multiple style="display:none">
+    <!-- Both forms (2026-12-17): the main picker names both model forms alike - .glb and .gltf - with the buffer files and pictures a glTF set stands beside, and the part pictures and rig files this picker also routes. Source: item 40 of the consolidated open list (the both-forms change); Sarah. -->
+    <input type="file" id="filePick" multiple accept=".glb,.gltf,.bin,.png,.jpg,.jpeg,.webp,.json" style="display:none">
     <span class="small" id="modelInfo"></span>
   </div>
   <div id="stageWrap">
@@ -1871,10 +1872,27 @@ function ME22_dataURL(bytes, mime) {
    diagnosis in V22_Prep_V1/
    Bit2_Run18_Readback_Diagnosis_V1.TXT. */
 let ME22_openSeq = 0;
-async function ME22_openGLB(file) {
+async function ME22_openGLB(file, supplied) {
   const seq = ++ME22_openSeq;
   const buf = await file.arrayBuffer();
   if (seq !== ME22_openSeq) return;
+  // Supplied resources (2026-12-17): the picker road
+  // hands over every file picked beside the model, and
+  // a buffer or image the glTF names as a separate
+  // file is read from that set - matched on the name
+  // as written, or on its last path part - before the
+  // open refuses for want of it. A call with no set
+  // keeps the standing behaviour exactly. Source:
+  // item 40 of the consolidated open list (the
+  // both-forms change); Sarah, original work, on
+  // Kevin's open code.
+  const suppliedByName = {};
+  for (const f of supplied || []) suppliedByName[f.name] = f;
+  const ME22_suppliedFile = uri => {
+    let u = String(uri);
+    try { u = decodeURIComponent(u); } catch (e) { /* the name as written stands */ }
+    return suppliedByName[u] || suppliedByName[u.split(/[\\/]/).pop()] || null;
+  };
   // Both forms (2026-11-22): a GLB carries its JSON
   // in the first chunk; a glTF file is that same
   // JSON standing alone. Either way the parse lands
@@ -1887,6 +1905,12 @@ async function ME22_openGLB(file) {
   // silently. Source: Solomon's ruling, 2026-11-22
   // (applications handle both forms, default glTF);
   // Kevin, original work.
+  // Supplied set (2026-12-17): a buffer or image named
+  // as a separate file is read from the files picked
+  // beside the glTF when the picker supplied them; the
+  // plain refusal below now stands only when the named
+  // file was not among them. Source: item 40 of the
+  // consolidated open list; Sarah.
   const dv = new DataView(buf);
   let gltf = null, binSource = null, binBase = 0;
   if (dv.getUint32(0, true) === 0x46546C67) {
@@ -1902,14 +1926,36 @@ async function ME22_openGLB(file) {
       catch (e) { status("The buffer embedded in this glTF could not be read: " + e.message); return; }
       if (seq !== ME22_openSeq) return;
     } else if (b0 && b0.uri) {
-      status("This glTF names a separate buffer file, " + b0.uri + ", that was not supplied with it - the model cannot be opened without that file.");
-      return;
+      // A separate buffer file picked beside the glTF
+      // supplies it (2026-12-17, the supplied set
+      // above); only a buffer neither embedded nor
+      // supplied refuses. Source: item 40; Sarah.
+      const bf = ME22_suppliedFile(b0.uri);
+      if (bf) {
+        try { binSource = await bf.arrayBuffer(); binBase = 0; }
+        catch (e) { status("The buffer file supplied with this glTF could not be read: " + e.message); return; }
+        if (seq !== ME22_openSeq) return;
+      } else {
+        status("This glTF names a separate buffer file, " + b0.uri + ", that was not supplied with it - the model cannot be opened without that file.");
+        return;
+      }
     }
   }
   const imgURL = {};
   for (const im of gltf.images || []) {
     if (im.uri) {
       if (im.uri.startsWith("data:")) { imgURL[im.name] = im.uri; continue; }
+      // A separate image file picked beside the glTF
+      // supplies it (2026-12-17, as the buffer above);
+      // the FileReader road is the picker's own proven
+      // pattern in the change handler below. Source:
+      // item 40; Sarah.
+      const imf = ME22_suppliedFile(im.uri);
+      if (imf) {
+        imgURL[im.name] = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(imf); });
+        if (seq !== ME22_openSeq) return;
+        continue;
+      }
       status("This glTF names a separate image file, " + im.uri + ", that was not supplied with it - the model cannot be opened without that file.");
       return;
     }
@@ -2105,7 +2151,11 @@ $("filePick").addEventListener("change", async ev => {
   // JSON either way. Source: Solomon's ruling,
   // 2026-11-22.
   const glb = files.find(f => /\.(glb|gltf)$/i.test(f.name));
-  if (glb) { if (window.ME22_addModel) ME22_addModel({ name: glb.name, kind: "opened", file: glb }); ME22_openGLB(glb); return; }
+  // The whole pick rides along (2026-12-17): the
+  // buffer and picture files a glTF set stands beside
+  // are supplied from the same pick. Source: item 40
+  // of the consolidated open list; Sarah.
+  if (glb) { if (window.ME22_addModel) ME22_addModel({ name: glb.name, kind: "opened", file: glb }); ME22_openGLB(glb, files); return; }
   const pngs = files.filter(f => /^Part_.*\.PNG$/i.test(f.name));
   const rigFile = files.find(f => /Rig_Points.*\.JSON$/i.test(f.name));
   let rig = null;
@@ -3120,14 +3170,44 @@ function ME22_firstModelState() {
 // save. The open model's own file is never the
 // download's target: the combined file is new.
 // Both forms (2026-11-22): the save takes a form -
-// "gltf" writes the JSON form with embedded buffers
-// (the default in the Alongside save surface),
+// "gltf" writes the JSON form (the default in the
+// Alongside save surface) - since 2026-12-17 with
+// its resources standing beside it as files, per
+// ME22_gltfResourceFiles below (item 40),
 // "glb" writes the binary form. A call with no form
 // keeps the standing binary behaviour, so the
 // placement runner's record (ME22_lastCombined and
 // ME22_lastCombinedBuffer) is unchanged. Source:
 // Solomon's ruling, 2026-11-22 (applications handle
 // both forms, default glTF); Kevin, original work.
+// ME22_gltfResourceFiles (2026-12-17): takes an
+// exported glTF JSON object whose buffer and pictures
+// ride as data URIs and stands each one out as its
+// own resource file, rewriting the URI in the JSON to
+// the file's name. Returns the resource list -
+// { name, bytes } - in the order written. A URI that
+// is not a data URI is left exactly as it stands.
+// Source: item 40 of the consolidated open list;
+// Sarah, original work, on the exporter's proven
+// output shape (three.js GLTFExporter, three@0.160.0,
+// as the parseAsync call in ME22_saveCombined below).
+function ME22_gltfResourceFiles(gltf, base) {
+  const res = [];
+  const takeOut = (holder, key, name) => {
+    const uri = holder[key];
+    if (typeof uri !== "string" || !uri.startsWith("data:")) return;
+    const bytes = Uint8Array.from(atob(uri.slice(uri.indexOf(",") + 1)), c => c.charCodeAt(0));
+    holder[key] = name;
+    res.push({ name, bytes });
+  };
+  (gltf.buffers || []).forEach((b, i) => { if (b && b.uri) takeOut(b, "uri", base + (i ? "_" + i : "") + ".bin"); });
+  (gltf.images || []).forEach((im, i) => {
+    if (!im || !im.uri) return;
+    const ext = im.mimeType === "image/jpeg" ? ".jpg" : im.mimeType === "image/webp" ? ".webp" : ".png";
+    takeOut(im, "uri", base + "_Image_" + i + ext);
+  });
+  return res;
+}
 async function ME22_saveCombined(format) {
   // Piece G (2026-11-19): the whole export stands
   // under the same rendering hold as placement
@@ -3155,13 +3235,21 @@ async function ME22_saveCombined(format) {
   }
   // The exporter's two results: an ArrayBuffer for
   // the binary form, the JSON object for the glTF
-  // form - the glTF form is written as its JSON text,
-  // buffers embedded by the exporter itself. Source:
-  // three.js GLTFExporter (three@0.160.0), as the
-  // parseAsync call above.
+  // form. Source: three.js GLTFExporter
+  // (three@0.160.0), as the parseAsync call above.
+  // Both forms (2026-12-17): the glTF form is written
+  // as text with its resources standing beside it as
+  // files - ME22_gltfResourceFiles takes the buffer
+  // and any data-URI pictures out into named files
+  // and the JSON names them - so the set opens
+  // through the picker road like any outside glTF.
+  // Source: item 40 of the consolidated open list;
+  // Sarah.
   let buf = null, fileName = null, mime = null;
+  window.ME22_lastCombinedResources = [];
   if (wantGlb && out instanceof ArrayBuffer) { buf = out; fileName = "Combined_Models_V1.glb"; mime = "model/gltf-binary"; }
   if (!wantGlb && out && typeof out === "object") {
+    window.ME22_lastCombinedResources = ME22_gltfResourceFiles(out, "Combined_Models_V1");
     buf = new TextEncoder().encode(JSON.stringify(out));
     fileName = "Combined_Models_V1.gltf"; mime = "model/gltf+json";
   }
@@ -3171,7 +3259,15 @@ async function ME22_saveCombined(format) {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([buf], { type: mime }));
     a.download = fileName; a.click(); URL.revokeObjectURL(a.href);
-    ME22_alongsideStatus("Combined save written: " + names.length + " model(s) - " + names.join(" + ") + " (" + buf.byteLength + " bytes, " + (wantGlb ? "GLB" : "glTF") + "). The open model itself was not written.");
+    // The glTF form's resource files download beside
+    // it, one click each, the page's own full-set
+    // pattern (2026-12-17). Source: item 40; Sarah.
+    for (const r of window.ME22_lastCombinedResources || []) {
+      const ra = document.createElement("a");
+      ra.href = URL.createObjectURL(new Blob([r.bytes], { type: "application/octet-stream" }));
+      ra.download = r.name; ra.click(); URL.revokeObjectURL(ra.href);
+    }
+    ME22_alongsideStatus("Combined save written: " + names.length + " model(s) - " + names.join(" + ") + " (" + buf.byteLength + " bytes, " + (wantGlb ? "GLB" : "glTF") + "). The open model itself was not written." + (wantGlb ? "" : " " + (window.ME22_lastCombinedResources || []).length + " resource file(s) written beside the glTF - pick them together with it to open the set again."));
   } else ME22_alongsideStatus("The combined save did not produce a " + (wantGlb ? "GLB" : "glTF") + ".");
   return window.ME22_lastCombined;
   } finally {
