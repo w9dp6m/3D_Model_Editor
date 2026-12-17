@@ -37,7 +37,7 @@ The human man in this repository is a complete paper character: front, back, and
 - Modules, Parts, Pipeline — folders holding the editor's build parts, staged for the versions in build.
 - NOTICES_V1.TXT — notices for the material this repository carries.
 - Plugin_Point_Note_V1.TXT — the note on the editor's open plugin point, where language-model helpers connect.
-- README.md — this file.
+- README.MD — this file.
 
 ## Roadmap
 
