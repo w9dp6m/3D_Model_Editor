@@ -32,7 +32,7 @@ The human man in this repository is a complete paper character: front, back, and
 - Build_Human_3D_GLB_V1.PY — the program that built Human_Man_3D.GLB.
 - Separate_Humanoid_V1.PY, Separate_Humanoid_Back_V1.PY, Separate_Humanoid_Side_V1.PY — the programs that cut the man's front, back, and side layer sets, each from its own base picture.
 - Rig_Points_Humanoid_V1.JSON, Rig_Points_Humanoid_Back_V1.JSON, Rig_Points_Humanoid_Side_V1.JSON, Rig_Points_Humanoid_Side_Back_V1.JSON — the man's rig files: every part's turning point and parent, per view. The same rig also rides inside the GLB itself.
-- Duke_3D.glb — Duke the dragon as a standalone 3D model file, kept from earlier work.
+- Duke_3D.GLB — Duke the dragon as a standalone 3D model file, kept from earlier work.
 - Joint_Points_3D_V1.JSON — a 3D joint-points file in the format the editor saves and loads, kept from earlier work.
 - Modules, Parts, Pipeline — folders holding the editor's build parts, staged for the versions in build.
 - NOTICES_V1.TXT — notices for the material this repository carries.
