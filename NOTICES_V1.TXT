@@ -14,7 +14,7 @@ INCLUDED IN THIS REPOSITORY
    Project: glTF-Transform (github.com/donmccurdy/glTF-Transform),
    commit 8e2a94a2616d293c4b503d0fb6a4b42e6ec7c62f.
    Licence: MIT License, Copyright (c) 2024 Don McCurdy.
-   Licence text: Parts/glTF_Transform_Core/packages/core/LICENSE.md.
+   Licence text: Parts/GlTF_Transform_Core/Packages/Core/LICENSE.MD.
    What it does here: reads and writes GLB models, including
    skins - the editor's save path and model loading stand on it.
    Its own dependencies, named in its package file and fetched
