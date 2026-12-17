@@ -1,7 +1,7 @@
 {
   "format": "Joint_Points_3D",
   "version": 4,
-  "model": "Duke_3D.glb",
+  "model": "Duke_3D.GLB",
   "points": [
     {
       "name": "Pelvis",
